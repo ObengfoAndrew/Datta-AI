@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Datta - The Data Creator Economy</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+   
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+</script>
+<script type="text/javascript">
+   (function(){
+      emailjs.init({
+        publicKey: "cpXrRDV3Fxq06vrBP",
+      });
+   })();
+</script>
+</head>
+<body>
+    <section class="hero">
+        <h1>Datta AI</h1>
+        <p><i>(The YouTube of Code Datasets for AI)</i></p>
+        <p><i>(“If our code is being used to train the AI that will shape the next generation of software…
+            Why aren’t developers getting paid for it?”)</i></p>
+
+        <br>
+
+        <h2>Become a Data Creator. Monetize Your Code Datasets. Power AI. Get Paid.</h2>
+        <p>Join Datta, the first marketplace built for developer-owned code datasets and ethical AI training.</p>
+        
+        <form id="waitlist-form" class="mt-4">
+            <div class="input-group mb-3 mx-auto" style="max-width: 500px;">
+            <input type="email" id="email" class="form-control form-control-lg" 
+                placeholder="Enter your email" required>
+            <button class="btn btn-primary btn-lg" type="submit">
+                Join the Waitlist
+            </button>
+            </div>
+        </form>
+    </section>
+
+    <!-- Success Modal -->
+<div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content p-4">
+        <div class="modal-header">
+          <h5 class="modal-title" id="successModalLabel">🎉 You're on the waitlist!</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+  
+        <div class="modal-body text-center">
+            <p>Here’s your personal referral link:</p>
+            <input id="referralLink" type="text" readonly class="form-control mb-3" />
+            
+            <button id="copyButton" class="btn btn-primary mb-4">
+              Copy Link
+            </button>
+
+          <!-- ✨ Add this line below copy button -->
+          <p id="referrerThankYou" class="mt-3 text-success"></p>
+
+            <p class="mt-3">Or share directly:</p>
+          
+            <div class="d-flex justify-content-center gap-3 mt-2">
+              <a id="twitterShare" target="_blank" class="btn btn-outline-primary">
+                <i class="bi bi-twitter"></i> Twitter
+              </a>
+          
+              <a id="whatsappShare" target="_blank" class="btn btn-outline-success">
+                <i class="bi bi-whatsapp"></i> WhatsApp
+              </a>
+            </div>
+          </div>
+          
+      </div>
+    </div>
+  </div>
+  
+    
+    
+    
+    <section class="how-it-works container py-5">
+        <h1 class="text-center mb-5"><i>How It Works</i></h1>
+        <div class="steps row g-4">
+            <div class="step col-md-4">
+                <div class="card h-100 text-center p-4 shadow-sm bg-light">
+                    <h4 class="h4 mb-3">1. Sign Up</h4>
+                    <p class="mb-0">Join the waitlist to access Datta’s code dataset marketplace.</p>
+                </div>
+            </div>
+            <div class="step col-md-4">
+                <div class="card h-100 text-center p-4 shadow-sm bg-light">
+                    <h4 class="h4 mb-3">2. Upload & Share Code Data</h4>
+                    <p class="mb-0">Contribute code snippets, repositories, tasks, and examples while keeping ownership.</p>
+                </div>
+            </div>
+            <div class="step col-md-4 ">
+                <div class="card h-100 text-center p-4 shadow-sm bg-light">
+                    <h4 class="h4 mb-3">3. Earn When AI Uses Your Data</h4>
+                    <p class="mb-0">Get paid when developers and AI companies license or use your datasets.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class=" card h-100 api container py-5 mb-5 text-center bg-light shadow-lg">
+        <div class="py-4 px-3  rounded-3">
+            <h1 class=" mb-3"><i>Datta API for AI Companies</i></h1>
+            <p class="lead mb-4">Seamlessly integrate high-quality, consented code datasets for model training and innovation.</p>
+            <!-- Button to trigger modal -->
+            <button class="btn btn-primary btn-lg px-4" data-bs-toggle="modal" data-bs-target="#accessModal">
+                Request Access
+            </button>
+
+            <!-- Modal -->
+            <div class="modal fade" id="accessModal" tabindex="-1" aria-labelledby="accessModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="accessModalLabel">Request API Access</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="access-form">
+                                
+                                <div class="mb-3">
+                                    <input type="text" class="form-control" placeholder="Company Name" required>
+                                </div>
+                                <div class="mb-3">
+                                    <input type="email" class="form-control" placeholder="Business Email" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <input type="text" class="form-control" placeholder="Use Case" required>
+                                </div>
+                                 
+                                <div class="mb-3">
+                                    <textarea class="form-control" placeholder="What kind of datasets are you looking for?" rows="3" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Submit Request</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div></div>
+    </section>
+    
+    <div class="footer">
+        <p>© 2025 Datta AI. All rights reserved.</p>
+        <div class="footer-links">
+          <p >
+            <a href="datta.html">Datta</a> | 
+            <a href="waitlist.html">Join the Waitlist</a> | 
+            <a href="About Us.html">About Us</a> |
+            <a href="Contact Us.html">Contact Us</a> |
+            <a href="compliance.html">Compliance & Ethics</a>
+          </p>
+        </div>
+    </div>
+    
+
+<script type="module">
+    // Import the functions you need from the SDKs you need
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getFirestore, collection, addDoc, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+// Your web app's Firebase configuration
+// Your web app's Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyDYDifDLpEjJiK_rGgoGgUtMI0MpKxZMTI",
+  authDomain: "datta-9a436.firebaseapp.com",
+  projectId: "datta-9a436",
+  storageBucket: "datta-9a436.firebasestorage.app",
+  messagingSenderId: "167565038838",
+  appId: "1:167565038838:web:963e134784512bce6488d7"
+};
+
+
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// ✅ 1. Capture referral from URL and store in localStorage
+const urlParams = new URLSearchParams(window.location.search);
+const refFromURL = urlParams.get('ref');
+if (refFromURL) {
+  localStorage.setItem ('referredByCode', refFromURL);
+}
+
+const form = document.getElementById("waitlist-form");
+
+function isValidEmail(email) {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  if (!form) {
+    console.error("Waitlist form not found.");
+    return;
+  }
+
+  
+  form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const emailInput = document.getElementById("email");
+  const email = emailInput.value.trim();
+
+  if (!isValidEmail(email)) {
+    alert("Please enter a valid email address.");
+    return;
+  }
+
+  const submitButton = form.querySelector("button[type='submit']");
+  submitButton.disabled = true;
+  submitButton.textContent = "Submitting...";
+
+  try {
+    // Check for duplicates
+    const q = query(collection(db, "waitlist"), where("email", "==", email));
+    const querySnapshot = await getDocs(q);
+
+    if (!querySnapshot.empty) {
+      alert("This email is already on the waitlist.");
+      return;
+    }
+
+    // ✨ Generate a simple referral code
+    const referralCode = Math.random().toString(36).substring(2, 8);
+
+    // ✅ Get referrer from localStorage if exists
+    const referredByCode = localStorage.getItem('referredByCode') || null;
+
+    // ✨ Save the new user along with referralCode and referredBy
+    const waitlistRef = await addDoc(collection(db, "waitlist"), {
+      email: email,
+      referralCode: referralCode,
+      referredBy: referredByCode,
+      referralCount: 0,
+      timestamp: new Date()
+    });
+
+    // ✨ If they were referred by someone, update referrer's referralCount
+    if (referredByCode) {
+      const referrerQuery = query(collection(db, "waitlist"), where("referralCode", "==", referredByCode));
+      const referrerSnapshot = await getDocs(referrerQuery);
+
+      if (!referrerSnapshot.empty) {
+    const referrerDoc = referrerSnapshot.docs[0];
+    const referrerEmail = referrerDoc.data().email || '';
+    const referrerName = referrerEmail.split('@')[0]; // Use first part of email (before @)
+
+    document.getElementById('referrerThankYou').textContent = `Thanks for joining via ${referrerName}!`;
+  }
+    }
+
+    // ✨ Send Email Notification
+    await emailjs.send("service_datta", "datta_api", {
+      user_email: email,
+    }, "cpXrRDV3Fxq06vrBP");
+
+    
+    // ✅ Show success popup with their unique referral link
+    const referralLinkFull = `https://yourdomain.com/waitlist.html?ref=${referralCode}` + `&referredBy=${referralCode}`;
+
+
+// Set referral link in the modal input field
+document.getElementById('referralLink').value = referralLinkFull;
+// Set sharing links
+const twitterShareURL = `https://twitter.com/intent/tweet?text=I'm+joining+Datta!+Turn+your+data+into+income.+Join+me:+${encodeURIComponent(referralLinkFull)}`;
+const whatsappShareURL = `https://api.whatsapp.com/send?text=I'm+joining+Datta!+Turn+your+data+into+income.+Join+me:+${encodeURIComponent(referralLinkFull)}`;
+
+document.getElementById ('twitterShare').href = twitterShareURL;
+document.getElementById('whatsappShare').href = whatsappShareURL;
+// Show Bootstrap modal
+const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+successModal.show();
+
+// Copy button logic
+document.getElementById('copyButton').onclick = () => {
+  navigator.clipboard.writeText(referralLinkFull);
+  document.getElementById('copyButton').innerText = "Copied!";
+  setTimeout(() => {
+    document.getElementById('copyButton').innerText = "Copy Link";
+  }, 2000);
+};
+
+// Reset the input field after success
+emailInput.value = "";
+
+    emailInput.value = "";
+
+  } catch (error) {
+    console.error("Error adding email to waitlist:", error);
+    alert("Oops! Something went wrong. Please try again.");
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Join the Waitlist";
+  }
+});
+    // Close modal if open
+    const modal = bootstrap.Modal.getInstance(document.getElementById('accessModal'));
+    if (modal) {
+        modal.hide();
+    }
+
+});
+
+// Add event listener for API access form
+document.getElementById("access-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const companyName = form.querySelector('input[placeholder="Company Name"]').value.trim();
+    const email = form.querySelector('input[placeholder="Business Email"]').value.trim();
+    const useCase = form.querySelector('input[placeholder="Use Case"]').value.trim();
+    const dataNeeds = form.querySelector('textarea').value.trim();
+
+    // Email format validation
+    if (!isValidEmail(email)) {
+        alert("Please enter a valid business email address.");
+        return;
+    }
+
+    // Show loading indicator
+    const submitButton = form.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+
+    try {
+        // Check for duplicate requests
+        const q = query(collection(db, "apiRequests"), where("email", "==", email));
+        const querySnapshot = await getDocs(q);
+
+        if (!querySnapshot.empty) {
+            alert("This business email has already requested API access.");
+            return;
+        }
+
+        // Add request to Firestore
+        await addDoc(collection(db, "apiRequests"), {
+            companyName,
+            email,
+            useCase,
+            dataNeeds,
+            timestamp: new Date()
+        });
+
+        // Send email notification using EmailJS
+        emailjs.send("service_datta", "datta_api", {
+            company_name: companyName,
+            user_email: email,
+            use_case: useCase,
+            data_needs: dataNeeds
+        }, "cpXrRDV3Fxq06vrBP")
+        .then(() => {
+            alert("✅ Thanks for your interest! We'll be in touch soon. A notification email has been sent.");
+        })
+        .catch((error) => {
+            console.error("Error sending email notification:", error);
+            alert("Your request was submitted, but we couldn't send a notification email.");
+        });
+
+        // Reset the form
+        form.reset();
+
+        // Close modal
+        document.querySelector('[data-bs-dismiss="modal"]').click();
+    } catch (error) {
+        console.error("Error submitting request:", error);
+        alert("Error submitting request. Please try again.");
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Request";
+    }
+});
+
+</script>
+    
+  
+  
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</html>
+
+
+
+
+
+
